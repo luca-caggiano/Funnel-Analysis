@@ -10,3 +10,6 @@ wheels/
 .venv
 
 .env
+
+# Large files
+Data/raw
