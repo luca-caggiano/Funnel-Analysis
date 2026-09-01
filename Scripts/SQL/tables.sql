@@ -1,61 +1,61 @@
-create schema if not exists source;
+create schema source;
 
-create table source.Oct_2019(
+create table source.oct_2019(
     event_time     TIMESTAMP, 
     event_type     VARCHAR,     
-    product_id     INT,    
-    category_id    INT,
+    product_id     BIGINT,    
+    category_id    BIGINT,
     category_code  VARCHAR,    
     brand          VARCHAR,    
     price          REAL,     
-    user_id        INT,     
+    user_id        BIGINT,     
     user_session  VARCHAR
 );
 
-create table source.Nov_2019(
+create table source.nov_2019(
     event_time     TIMESTAMP, 
     event_type     VARCHAR,     
-    product_id     INT,    
-    category_id    INT,
+    product_id     BIGINT,    
+    category_id    BIGINT,
     category_code  VARCHAR,    
     brand          VARCHAR,    
     price          REAL,     
-    user_id        INT,     
+    user_id        BIGINT,     
     user_session  VARCHAR
 );
 
-create table source.Dec_2019(
+create table source.dec_2019(
     event_time     TIMESTAMP, 
     event_type     VARCHAR,     
-    product_id     INT,    
-    category_id    INT,
+    product_id     BIGINT,    
+    category_id    BIGINT,
     category_code  VARCHAR,    
     brand          VARCHAR,    
     price          REAL,     
-    user_id        INT,     
+    user_id        BIGINT,     
     user_session  VARCHAR
 );
 
-create table source.Jan_2020(
+create table source.jan_2020(
     event_time     TIMESTAMP, 
     event_type     VARCHAR,     
-    product_id     INT,    
-    category_id    INT,
+    product_id     BIGINT,    
+    category_id    BIGINT,
     category_code  VARCHAR,    
     brand          VARCHAR,    
     price          REAL,     
-    user_id        INT,     
+    user_id        BIGINT,     
     user_session  VARCHAR
 );
 
-create table source.Feb_2020(
+create table source.feb_2020(
     event_time     TIMESTAMP, 
     event_type     VARCHAR,     
-    product_id     INT,    
-    category_id    INT,
+    product_id     BIGINT,    
+    category_id    BIGINT,
     category_code  VARCHAR,    
     brand          VARCHAR,    
     price          REAL,     
-    user_id        INT,     
+    user_id        BIGINT,     
     user_session  VARCHAR
 );
