@@ -41,3 +41,10 @@ create materialized view source.cleaned_data as
         user_id,
         trim(lower(user_session)) as user_session
     from cleaned;
+
+-- ADDING INDEXES
+create index idx_cleaned_session on source.cleaned_data(user_session);
+create index idx_cleaned_user on source.cleaned_data(user_id);
+create index idx_cleaned_event_time on source.cleaned_data(event_time);
+create index idx_cleaned_product on source.cleaned_data(product_id);
+
