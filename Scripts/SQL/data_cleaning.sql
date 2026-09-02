@@ -1,4 +1,4 @@
-create materialized view cleaned_data as
+create materialized view source.cleaned_data as
     with cleaned as(
         select
             event_time,
