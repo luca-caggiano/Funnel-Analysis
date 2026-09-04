@@ -1,7 +1,8 @@
+import os
+
 import duckdb
 from dotenv import load_dotenv
 from tqdm import tqdm
-import os
 
 load_dotenv()
 oct_2019 = os.getenv("oct_2019")
