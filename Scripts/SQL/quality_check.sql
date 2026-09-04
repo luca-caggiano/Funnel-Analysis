@@ -1,6 +1,4 @@
-set search_path  to source;
-
-create or replace view source.source.V_all_months as(
+create or replace view source.V_all_months as(
         select * from oct_2019
         union all
         select * from nov_2019
@@ -67,8 +65,10 @@ from(
 select *,
        row_number() over (partition by event_time, event_type, product_id, price, user_id, user_session order by event_time) as idx
 from source.V_all_months)t
-where idx > 1
+where idx > 1;
 
+
+drop view source."V_all_months"
 
 
 
