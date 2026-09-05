@@ -36,8 +36,4 @@ select
     count(*) filter (where event_type = 'purchase') as lifetime_purchases,
     coalesce(sum(price) filter (where event_type = 'purchase'),0) as lifetime_revenue
 from source.cleaned_data
-where user_id % 100 = 7
 group by user_id;
-
-
-
