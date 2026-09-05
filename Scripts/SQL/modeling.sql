@@ -27,3 +27,17 @@ from (
 
 -- CUSTOMER TABLE
 
+select 
+    user_id,
+    min(event_time) as first_seen_date,
+    strftime(min(event_time), '%Y-%m') as acquisition_cohort,
+    min(event_time) filter (where event_type = 'purchase') as first_purchase_date,
+    strftime(min(case when event_type = 'purchase' then event_time end), '%Y-%m') as purchase_cohort,
+    count(*) filter (where event_type = 'purchase') as lifetime_purchases,
+    coalesce(sum(price) filter (where event_type = 'purchase'),0) as lifetime_revenue
+from source.cleaned_data
+where user_id % 100 = 7
+group by user_id;
+
+
+
