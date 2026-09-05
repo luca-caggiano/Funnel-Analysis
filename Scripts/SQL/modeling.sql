@@ -37,3 +37,35 @@ select
     coalesce(sum(price) filter (where event_type = 'purchase'),0) as lifetime_revenue
 from source.cleaned_data
 group by user_id;
+
+
+-- PRODUCT TABLE
+select
+    product_id,
+    category_id,
+    category_code,
+    category,
+    sub_category,
+    item_type,
+    brand,
+    lowest_price,
+    highest_price,
+    price as last_price
+from(
+    select
+        product_id,
+        category_id,
+        category_code,
+        split_part(category_code, '.', 1) as category,
+        nullif(split_part(category_code, '.', 2), '') as sub_category,
+        nullif(split_part(category_code, '.', 3), '') as item_type,
+        brand,
+        price,
+        min(price)  over(partition by product_id) as lowest_price,
+        max(price) over(partition by product_id) as highest_price,
+        row_number() over(partition by product_id order by event_time desc) as rnk
+    from source.cleaned_data
+    where user_id % 1000 = 4)t
+where rnk = 1
+
+
