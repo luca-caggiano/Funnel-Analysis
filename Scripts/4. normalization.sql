@@ -35,8 +35,10 @@ create or replace table marts.dim_customers as
         min(strftime(event_time, '%Y/%m/%d')) filter (where event_type = 'purchase') as first_purchase_date,
         strftime(min(case when event_type = 'purchase' then event_time end), '%Y-%m') as purchase_cohort,
         count(distinct user_session) as total_sessions,
-        count(*) filter (where event_type = 'purchase') as lifetime_purchases,
-        coalesce(sum(price) filter (where event_type = 'purchase'),0) as lifetime_revenue
+        count(*) filter (where event_type = 'view') as total_views,
+        count(*) filter (where event_type = 'cart') as total_carts,
+        count(*) filter (where event_type = 'purchase') as total_purchases,
+        coalesce(sum(price) filter (where event_type = 'purchase'),0) as total_revenue
     from source.cleaned_data
     group by user_id;
 
