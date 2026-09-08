@@ -1,4 +1,4 @@
-create or replace view source.V_all_months as(
+create or replace table source.V_all_months as(
         select * from oct_2019
         union all
         select * from nov_2019
@@ -68,16 +68,7 @@ from source.V_all_months)t
 where idx > 1;
 
 
-drop view source."V_all_months"
-
-
-
-
-
-
-
-
-
+drop table source."V_all_months"
 
 
 

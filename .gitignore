@@ -14,6 +14,8 @@ wheels/
 # Large files
 Data/raw
 Data/processed
-/Plan.md
 *duckdb
 *duckdb.wal
+
+# Documents
+/Plan.md
