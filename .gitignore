@@ -13,5 +13,7 @@ wheels/
 
 # Large files
 Data/raw
+Data/processed
 /Plan.md
-funnel.duckdb
+*duckdb
+*duckdb.wal
