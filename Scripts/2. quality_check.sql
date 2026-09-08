@@ -1,13 +1,13 @@
-create or replace table source.V_all_months as(
-        select * from oct_2019
+create or replace table source.all_months as(
+        select * from source.oct_2019
         union all
-        select * from nov_2019
+        select * from source.nov_2019
         union all
-        select * from dec_2019
+        select * from source.dec_2019
         union all
-        select * from jan_2020
+        select * from source.jan_2020
         union all
-        select * from feb_2020);
+        select * from source.feb_2020);
 
 
 -- 131 ROWS WITH NEGATIVE PRICE
@@ -68,7 +68,7 @@ from source.V_all_months)t
 where idx > 1;
 
 
-drop table source."V_all_months"
+drop table source.all_months
 
 
 
