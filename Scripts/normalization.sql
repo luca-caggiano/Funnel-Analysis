@@ -1,7 +1,7 @@
 create schema if not exists marts;
 
 
--- CALENDAR TABLE
+-- CALENDAR
 create or replace table marts.dim_date as
     select
         strftime(a.generate_series, '%Y/%m/%d') as date,
@@ -26,7 +26,7 @@ create or replace table marts.dim_date as
          )a;
 
 
--- CUSTOMER TABLE
+-- CUSTOMER
 create or replace table marts.dim_customers as
     select
         user_id,
@@ -43,7 +43,7 @@ create or replace table marts.dim_customers as
     group by user_id;
 
 
--- PRODUCT TABLE
+-- PRODUCTS
 create or replace table marts.dim_products as
     select
         product_id,
