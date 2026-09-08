@@ -12,6 +12,8 @@ from tqdm import tqdm
 load_dotenv()
 db = os.getenv("db")
 
+import_tables()
+
 def run_queries(sql_file):
     with open(sql_file) as f:
         queries = [query.strip() for query in f.read().split(";") if query.strip()]        
