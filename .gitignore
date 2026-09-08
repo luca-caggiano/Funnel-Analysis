@@ -13,7 +13,8 @@ wheels/
 .env
 
 # Large files
-Data
+Data/raw
+Data/processed
 *duckdb
 *duckdb.wal
 
