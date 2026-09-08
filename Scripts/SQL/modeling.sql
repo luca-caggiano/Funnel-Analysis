@@ -4,8 +4,7 @@ create schema if not exists marts;
 -- CALENDAR TABLE
 create or replace table marts.dim_date as
     select
-        strftime(a.generate_series, '%Y%-m%d') as date_key,
-        strftime(a.generate_series, '%Y/%-m/%d') as full_date,
+        strftime(a.generate_series, '%Y/%m/%d') as date,
         extract(year from a.generate_series)::int as year,
         extract(quarter from a.generate_series)::int as quarter,
         extract(month from a.generate_series)::int as month,
@@ -31,9 +30,9 @@ create or replace table marts.dim_date as
 create or replace table marts.dim_customers as
     select
         user_id,
-        min(event_time) as first_seen_date,
-        strftime(min(event_time), '%Y-%m') as acquisition_cohort,
-        min(event_time) filter (where event_type = 'purchase') as first_purchase_date,
+        min(strftime(event_time, '%Y/%m/%d')) as first_seen_date,
+        strftime(min(event_time), '%Y%m') as acquisition_cohort,
+        min(strftime(event_time, '%Y/%m/%d')) filter (where event_type = 'purchase') as first_purchase_date,
         strftime(min(case when event_type = 'purchase' then event_time end), '%Y-%m') as purchase_cohort,
         count(distinct user_session) as total_sessions,
         count(*) filter (where event_type = 'purchase') as lifetime_purchases,
@@ -90,8 +89,8 @@ create or replace table marts.sessions as
         count(distinct product_id) filter(where event_type = 'view') as total_products_viewed,
         count(distinct product_id) filter(where event_type = 'purchase') as total_products_purchased,
         coalesce(sum(price) filter(where event_type = 'purchase'), 0) as session_revenue,
-        strftime(min(event_time), '%Y%m%d') as date_key_start,
-        strftime(max(event_time), '%Y%m%d') as date_key_end,
+        strftime(min(event_time), '%Y-%m-%d') as start_date,
+        strftime(max(event_time), '%Y-%m-%d') as end_date,
     from source.cleaned_data
     group by 1;
 
@@ -100,7 +99,7 @@ create or replace table marts.sessions as
 create or replace table marts.products_daily as
     select
         product_id,
-        strftime(date_trunc('day', event_time), '%Y%m%d') as date_key,
+        strftime(date_trunc('day', event_time), '%Y-%m-%d') as date,
         count(*) filter(where event_type = 'view') as views_count,
         count(*) filter(where event_type = 'cart') as carts_count,
         count(*) filter(where event_type = 'purchase') as purchase_count,
@@ -113,7 +112,7 @@ create or replace table marts.products_daily as
 
 -- DEFINE KEYS
 alter table marts.dim_date
-    add primary key(date_key);
+    add primary key(date);
 
 alter table marts.dim_customers
     add primary key(user_id);
@@ -123,4 +122,3 @@ alter table marts.dim_products
 
 alter table marts.sessions
     add primary key(user_session);
-
