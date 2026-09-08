@@ -4,6 +4,7 @@ create schema if not exists marts;
 -- CALENDAR TABLE
 create or replace table marts.dim_date as
     select
+        strftime(a.generate_series, '%Y%-m%d') as date_key,
         strftime(a.generate_series, '%Y/%-m/%d') as full_date,
         extract(year from a.generate_series)::int as year,
         extract(quarter from a.generate_series)::int as quarter,
@@ -34,6 +35,7 @@ create or replace table marts.dim_customers as
         strftime(min(event_time), '%Y-%m') as acquisition_cohort,
         min(event_time) filter (where event_type = 'purchase') as first_purchase_date,
         strftime(min(case when event_type = 'purchase' then event_time end), '%Y-%m') as purchase_cohort,
+        count(distinct user_session) as total_sessions,
         count(*) filter (where event_type = 'purchase') as lifetime_purchases,
         coalesce(sum(price) filter (where event_type = 'purchase'),0) as lifetime_revenue
     from source.cleaned_data
@@ -107,4 +109,18 @@ create or replace table marts.products_daily as
         count(distinct user_id) as interacting_users
     from source.cleaned_data
     group by 1, date_trunc('day', event_time);
+
+
+-- DEFINE KEYS
+alter table marts.dim_date
+    add primary key(date_key);
+
+alter table marts.dim_customers
+    add primary key(user_id);
+
+alter table marts.dim_products
+    add primary key(product_id);
+
+alter table marts.sessions
+    add primary key(user_session);
 
