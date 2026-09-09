@@ -76,6 +76,7 @@ create or replace table marts.dim_products as
 create or replace table marts.sessions as
     select
         user_session,
+        min(user_id) as user_id,
         min(event_time) as session_start,
         max(event_time) as session_end,
         max(event_time) - min(event_time) as duration,
