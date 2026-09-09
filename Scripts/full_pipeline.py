@@ -1,10 +1,9 @@
-from import_to_db import import_tables
-from export_to_csv import export_tables
-
 import os
-import re
-from dotenv import load_dotenv
+
 import duckdb
+from dotenv import load_dotenv
+from export_to_csv import export_tables
+from import_to_db import import_tables
 from tqdm import tqdm
 
 # SET ALL THE PATHS IN THE .env FILE BEFORE RUNNING THIS SCRIPT
