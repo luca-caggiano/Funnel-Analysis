@@ -20,7 +20,7 @@ create or replace table marts.dim_date as
         select *
         from generate_series(
                 '2019/10/01'::timestamp,
-                '2020/02/01'::timestamp,
+                '2020/02/29'::timestamp,
                 interval '1 day'
              )
          )a;
