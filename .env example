@@ -1,9 +1,5 @@
 # paths
-raw_data=
-oct_2019 = 
-nov_2019 = 
-dec_2019 = 
-jan_2020 = 
-feb_2020 = 
-db = 
-export_path = 
+raw_data= 'absolute path to raw data folder'
+db = 'absolute path to the .duckdb file'
+export_path = 'path to the output'
+

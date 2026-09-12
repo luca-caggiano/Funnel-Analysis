@@ -4,26 +4,25 @@ import duckdb
 from dotenv import load_dotenv
 from tqdm import tqdm
 
+
 def import_tables():
     load_dotenv()
-    oct_2019 = os.getenv("oct_2019")
-    nov_2019 = os.getenv("nov_2019")
-    dec_2019 = os.getenv("dec_2019")
-    jan_2020 = os.getenv("jan_2020")
-    feb_2020 = os.getenv("feb_2020")
+    raw_folder = os.getenv("raw_data")
+    table_paths = []
+    table_names = []
+    
+    for table in os.listdir(raw_folder): # list the csv files in the folder, e.g. 2019-Dec.csv
+        table_paths.append(os.path.join(raw_folder, table)) # build and append the complete path for each csv table
+        name = table.replace(".csv", "")
+        table_names.append(f"{name[-3:].lower()}_{name[:4]}") # create and append the sql table name, e.g. 2019-Dec -> dec_2019
+        
+    paths_names_pairs = dict(zip(table_paths, table_names)) # maps each csv path to its respective table name
+    
     db = os.getenv("db")
 
     with duckdb.connect(db) as con:
         con.sql("CREATE SCHEMA IF NOT EXISTS source")
-
-        files = [
-            ("oct_2019", oct_2019),
-            ("nov_2019", nov_2019),
-            ("dec_2019", dec_2019),
-            ("jan_2020", jan_2020),
-            ("feb_2020", feb_2020),
-        ]
-
-        for table_name, file_path in tqdm(files, desc="Loading files", unit="file"):
+        for path, name in tqdm(paths_names_pairs.items(), desc="Loading files", unit="file"):
             con.sql(
-                f"CREATE TABLE IF NOT EXISTS source.{table_name} AS SELECT * FROM read_csv_auto('{file_path}')")
+                f"CREATE TABLE IF NOT EXISTS source.{name} AS SELECT * FROM read_csv_auto('{path}')")
+                
